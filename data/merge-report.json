@@ -1,0 +1,13 @@
+{
+  "team_rows": 151,
+  "retail_rows": 320,
+  "input_rows": 471,
+  "duplicates_removed": 1,
+  "recipients": 470,
+  "batches": [
+    200,
+    200,
+    70
+  ],
+  "recipients_sha256": "2624cd3ff560ec693e401bd7b97edb372897c027ada249abd98e65271a799ad0"
+}

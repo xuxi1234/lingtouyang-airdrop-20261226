@@ -1,0 +1,1 @@
+{"name":"lingtouyang-airdrop","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","check":"node scripts/airdrop.mjs --check","send":"node scripts/airdrop.mjs --send"},"dependencies":{"ethers":"6.16.0"},"engines":{"node":">=22"}}

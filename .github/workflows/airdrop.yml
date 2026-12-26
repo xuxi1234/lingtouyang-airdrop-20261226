@@ -1,0 +1,42 @@
+name: 领头羊空投
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check仅检查；send开始或继续发送
+        type: choice
+        options: [check, send]
+        default: check
+permissions:
+  contents: write
+concurrency:
+  group: lingtouyang-airdrop-wallet
+  cancel-in-progress: false
+jobs:
+  airdrop:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Configure checkpoint commits
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Read-only preflight
+        if: inputs.mode == 'check'
+        run: npm run check
+      - name: Send or resume
+        if: inputs.mode == 'send'
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+        run: npm run send
